@@ -1,45 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RT 15 Pemurus Dalam</title>
-<style>
-body{font-family:Arial;padding:20px;background:#f5f5f5}
-input{width:100%;padding:10px;margin-bottom:15px}
-.nama{background:white;padding:10px;margin:5px 0;border-radius:5px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RT 15 Pemurus Dalam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 15px;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+        h2 { margin-bottom: 5px; color: #2c3e50; }
+        .total-data { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 15px; }
+        
+        /* Input Pencarian */
+        input#cari {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        /* Container Akordion */
+        .data-item {
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Tombol Judul/Nama */
+        .tombol-buka {
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tombol-buka::after {
+            content: '▼';
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        /* Isi Detail yang Tersembunyi */
+        .konten-detail {
+            display: none;
+            padding: 0 14px 14px 14px;
+            background: #fafafa;
+            border-top: 1px solid #eee;
+        }
+
+        /* Tabel Detail di Dalam */
+        .tabel-detail {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        .tabel-detail td {
+            padding: 6px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        .label-kolom { color: #666; font-weight: 500; width: 45%; }
+        .isi-kolom { color: #000; font-weight: bold; text-align: right; }
+        
+        /* Badge Status warna */
+        .badge { padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; color: white; }
+        .selesai { background-color: #2ecc71; }
+        .proses { background-color: #f1c40f; }
+        .belum { background-color: #e74c3c; }
+    </style>
 </head>
 <body>
 
-<h2>RT 15 - Pemurus Dalam</h2>
-<p>Total Data: 171</p>
+    <h2>RT 15 - Pemurus Dalam</h2>
+    <div class="total-data">Total Data: 171</div>
 
-<input type="text" id="cari" placeholder="Cari nama..." onkeyup="cariNama()">
+    <input type="text" id="cari" placeholder="🔍 Cari Nama Bangunan / Usaha / Petugas..." onkeyup="prosesCari()">
 
-<div id="daftar">
-<div class="nama">1. SURIANSYAH / RAINA YUNIARTI</div>
-<div class="nama">2. JULIA TJINTAWATI / TEOFILUS WENDY</div>
-<div class="nama">3. RENTAL MOBIL (YUDHIANTO)</div>
-<div class="nama">4. GUPRANSYAH / HERLIANI</div>
-<div class="nama">5. M. HUMAIDI RAHMI / ROSIDAH</div>
-<div class="nama">6. HARIJAWATI / CINDY ISABEL RIANI</div>
-<div class="nama">7. NATHALIA SHARLY LINGGA / ERWIN SUTEJA</div>
-<div class="nama">8. HAMDAH, HJ / MUHAMMAD RIZKY NAZARUDDIN</div>
-<div class="nama">9. RIZANI NOOR, H / HIDAYATI, HJ</div>
-<div class="nama">10. YUNI HAIYIM / ZURAIDAH FATMAWATI</div>
-</div>
+    <div id="listData">
 
-<script>
-function cariNama(){
-let input=document.getElementById("cari").value.toUpperCase();
-let nama=document.getElementsByClassName("nama");
-for(let i=0;i<nama.length;i++){
-let txt=nama[i].textContent||nama[i].innerText;
-nama[i].style.display=txt.toUpperCase().indexOf(input)>-1?"":"none";
-}
-}
-</script>
+        <!-- CONTOH DATA DATA 1 (Silahkan duplikasi bagian ini untuk data ke-2 sampai 171) -->
+        <div class="data-item">
+            <button class="tombol-buka" onclick="toggleDetail(this)">1. SURYAH / RUMAH TANGGA</button>
+            <div class="konten-detail">
+                <table class="tabel-detail">
+                    <tr><td class="label-kolom">Kode Identitas</td><td class="isi-kolom">ID-001</td></tr>
+                    <tr><td class="label-kolom">Alamat Prelist</td><td class="isi-kolom">Rt. 15 No. 12</td></tr>
+                    <tr><td class="label-kolom">No Urut / IDSBR</td><td class="isi-kolom">001 / SBR01</td></tr>
+                    <tr><td class="label-kolom">NIB</td><td class="isi-kolom">-</td></tr>
+                    <tr><td class="label-kolom">Email</td><td class="isi-kolom">-</td></tr>
+                    <tr><td class="label-kolom">Skala / Jenis Prelist</td><td class="isi-kolom">Bukan UMKM</td></tr>
+                    <tr><td class="label-kolom">Jumlah Usaha</td><td class="isi-kolom">0</td></tr>
+                    <tr><td class="label-kolom">Kode Pos</td><td class="isi-kolom">70249</td></tr>
+                    <tr><td class="label-kolom">Perubahan SLS</td><td class="isi-kolom">Tidak</td></tr>
+                    <tr><td class="label-kolom">IDSBR UMKM SLS Sama</td><td class="isi-kolom">Ya</td></tr>
+                    <tr><td class="label-kolom">Status</td><td class="isi-kolom"><span class="badge selesai">Selesai</span></td></tr>
+                    <tr><td class="label-kolom">Mode</td><td class="isi-kolom">CAPI</td></tr>
+                    <tr><td class="label-kolom">Petugas Saat Ini</td><td class="isi-kolom">Andi</td></tr>
+                    <tr><td class="label-kolom">Keterangan</td><td class="isi-kolom">Data Aman</td></tr>
+                </table>
+            </div>
+        </div>
 
+        <!-- CONTOH DATA DATA 2 -->
+        <div class="data-item">
+            <button class="tombol-buka" onclick="toggleDetail(this)">2. JULIA TJINTAWATI</button>
+            <div class="konten-detail">
+                <table class="tabel-detail">
+                    <tr><td class="label-kolom">Kode Identitas</td><td class="isi-kolom">ID-002</td></tr>
+                    <tr><td class="label-kolom">Alamat Prelist</td><td class="isi-kolom">Rt. 15 No. 45</td></tr>
+                    <tr><td class="label-kolom">No Urut / IDSBR</td><td class="isi-kolom">002 / SBR02</td></tr>
+                    <tr><td class="label-kolom">NIB</td><td class="isi-kolom">912000xxxxxx</td></tr>
+                    <tr><td class="label-kolom">Email</td><td class="isi-kolom">julia@mail.com</td></tr>
+                    <tr><td class="label-kolom">Skala / Jenis Prelist</td><td class="isi-kolom">Mikro</td></tr>
+                    <tr><td class="label-kolom">Jumlah Usaha</td><td class="isi-kolom">1</td></tr>
+                    <tr><td class="label-kolom">Kode Pos</td><td class="isi-kolom">70249</td></tr>
+                    <tr><td class="label-kolom">Perubahan SLS</td><td class="isi-kolom">Tidak</td></tr>
+                    <tr><td class="label-kolom">IDSBR UMKM SLS Sama</td><td class="isi-kolom">Ya</td></tr>
+                    <tr><td class="label-kolom">Status</td><td class="isi-kolom"><span class="badge proses">Proses</span></td></tr>
+                    <tr><td class="label-kolom">Mode</td><td class="isi-kolom">CAPI</td></tr>
+                    <tr><td class="label-kolom">Petugas Saat Ini</td><td class="isi-kolom">Budi</td></tr>
+                    <tr><td class="label-kolom">Keterangan</td><td class="isi-kolom">Menunggu konfirmasi berkas</td></tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sistem Kontrol Interaktif (Javascript) -->
+    <script>
+        // Fungsi Buka-Tutup Akordion
+        function toggleDetail(btn) {
+            let detail = btn.nextElementSibling;
+            if (detail.style.display === "block") {
+                detail.style.display = "none";
+                btn.style.background = "white";
+            } else {
+                detail.style.display = "block";
+                btn.style.background = "#f0f4f8";
+            }
+        }
+
+        // Fungsi Cari Otomatis
+        function prosesCari() {
+            let input = document.getElementById('cari').value.toLowerCase();
+            let items = document.getElementsByClassName('data-item');
+            
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].innerText.toLowerCase();
+                if (text.includes(input)) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
 </body>
 </html>
