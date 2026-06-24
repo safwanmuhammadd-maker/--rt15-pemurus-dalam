@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT 15 Pemurus Dalam</title>
+<style>
+body{font-family:Arial;padding:20px;background:#f5f5f5}
+input{width:100%;padding:10px;margin-bottom:15px}
+.nama{background:white;padding:10px;margin:5px 0;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h2>RT 15 - Pemurus Dalam</h2>
+<p>Total Data: 171</p>
+
+<input type="text" id="cari" placeholder="Cari nama..." onkeyup="cariNama()">
+
+<div id="daftar">
+<div class="nama">1. SURIANSYAH / RAINA YUNIARTI</div>
+<div class="nama">2. JULIA TJINTAWATI / TEOFILUS WENDY</div>
+<div class="nama">3. RENTAL MOBIL (YUDHIANTO)</div>
+<div class="nama">4. GUPRANSYAH / HERLIANI</div>
+<div class="nama">5. M. HUMAIDI RAHMI / ROSIDAH</div>
+<div class="nama">6. HARIJAWATI / CINDY ISABEL RIANI</div>
+<div class="nama">7. NATHALIA SHARLY LINGGA / ERWIN SUTEJA</div>
+<div class="nama">8. HAMDAH, HJ / MUHAMMAD RIZKY NAZARUDDIN</div>
+<div class="nama">9. RIZANI NOOR, H / HIDAYATI, HJ</div>
+<div class="nama">10. YUNI HAIYIM / ZURAIDAH FATMAWATI</div>
+</div>
+
+<script>
+function cariNama(){
+let input=document.getElementById("cari").value.toUpperCase();
+let nama=document.getElementsByClassName("nama");
+for(let i=0;i<nama.length;i++){
+let txt=nama[i].textContent||nama[i].innerText;
+nama[i].style.display=txt.toUpperCase().indexOf(input)>-1?"":"none";
+}
+}
+</script>
+
+</body>
+</html>
